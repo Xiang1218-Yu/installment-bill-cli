@@ -107,7 +107,7 @@ func parseCSVRow(rec []string, idx map[string]int) (LoanInput, error) {
 		if err != nil {
 			return in, fmt.Errorf("invalid prepay_after %q: %w", v, err)
 		}
-		in.PrepayAfter = n
+		in.PrepayAfter = n - 1
 	} else {
 		in.PrepayAfter = -1
 	}

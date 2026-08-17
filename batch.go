@@ -97,7 +97,7 @@ func BatchProcess(inputs []LoanInput, calcFactory func(method string) (Calculato
 
 		if in.PrepayAfter >= 0 {
 			pre, err := ComputePrepayment(schedule, PrepayOptions{
-				AfterPeriod: in.PrepayAfter,
+				AfterPeriod: in.PrepayAfter - 1,
 				PenaltyRate: in.PrepayPenalty / 100.0,
 			})
 			if err != nil {
