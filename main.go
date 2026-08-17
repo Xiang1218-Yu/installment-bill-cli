@@ -71,10 +71,7 @@ func run(args []string) error {
 	printSummary(schedule, calc.Name(), apr)
 
 	if *prepayAfter >= 0 {
-		pre, err := ComputePrepayment(schedule, PrepayOptions{
-			AfterPeriod: *prepayAfter - 1,
-			PenaltyRate: *prepayPenaltyPct / 100.0,
-		})
+		pre, err := ComputePrepayment(schedule, prepayOptionsFromFlags(*prepayAfter, *prepayPenaltyPct))
 		if err != nil {
 			return err
 		}
@@ -98,7 +95,7 @@ func run(args []string) error {
 			APR:      apr,
 		}
 		if *prepayAfter >= 0 {
-			pre, _ := ComputePrepayment(schedule, PrepayOptions{AfterPeriod: *prepayAfter - 1, PenaltyRate: *prepayPenaltyPct / 100.0})
+			pre, _ := ComputePrepayment(schedule, prepayOptionsFromFlags(*prepayAfter, *prepayPenaltyPct))
 			result.Prepayment = pre
 		}
 		if err := exportResults(*output, []LoanResult{result}); err != nil {

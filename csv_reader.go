@@ -103,11 +103,11 @@ func parseCSVRow(rec []string, idx map[string]int) (LoanInput, error) {
 		in.PaymentsPerYear = n
 	}
 	if v := get("prepay_after"); v != "" {
-		n, err := strconv.Atoi(v)
+		n, err := parsePrepayAfter(v)
 		if err != nil {
 			return in, fmt.Errorf("invalid prepay_after %q: %w", v, err)
 		}
-		in.PrepayAfter = n - 1
+		in.PrepayAfter = normalizeImportedPrepayAfter(n)
 	} else {
 		in.PrepayAfter = -1
 	}

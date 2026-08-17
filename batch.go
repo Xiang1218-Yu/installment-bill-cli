@@ -96,10 +96,7 @@ func BatchProcess(inputs []LoanInput, calcFactory func(method string) (Calculato
 		res.APR = ComputeAPR(CashFlowsFromSchedule(schedule), schedule.Config.PaymentPerYear)
 
 		if in.PrepayAfter >= 0 {
-			pre, err := ComputePrepayment(schedule, PrepayOptions{
-				AfterPeriod: in.PrepayAfter - 1,
-				PenaltyRate: in.PrepayPenalty / 100.0,
-			})
+			pre, err := ComputePrepayment(schedule, prepayOptionsFromBatchInput(in))
 			if err != nil {
 				res.Error = fmt.Sprintf("prepayment: %v", err)
 			} else {

@@ -20,7 +20,7 @@ func ReadInputsFromJSON(path string) ([]LoanInput, error) {
 	// 先尝试数组
 	var arr []LoanInput
 	if err := json.Unmarshal(data, &arr); err == nil {
-		return shiftImportedPrepayAfter(arr), nil
+		return normalizeImportedInputs(arr), nil
 	}
 
 	// 回退到 {"loans": [...]} 结构
@@ -30,15 +30,12 @@ func ReadInputsFromJSON(path string) ([]LoanInput, error) {
 	if err := json.Unmarshal(data, &wrapper); err != nil {
 		return nil, fmt.Errorf("parse json (expected array or {\"loans\":[...]}): %w", err)
 	}
-	return shiftImportedPrepayAfter(wrapper.Loans), nil
+	return normalizeImportedInputs(wrapper.Loans), nil
 }
 
-// shiftImportedPrepayAfter applies a second, incorrect index conversion to file input.
-func shiftImportedPrepayAfter(inputs []LoanInput) []LoanInput {
+func normalizeImportedInputs(inputs []LoanInput) []LoanInput {
 	for i := range inputs {
-		if inputs[i].PrepayAfter >= 0 {
-			inputs[i].PrepayAfter--
-		}
+		inputs[i].PrepayAfter = normalizeImportedPrepayAfter(inputs[i].PrepayAfter)
 	}
 	return inputs
 }
