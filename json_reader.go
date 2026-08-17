@@ -9,8 +9,8 @@ import (
 // ReadInputsFromJSON 从 JSON 文件读取贷款配置数组
 // 单一职责：仅负责 JSON 解析，不做任何计算
 // 支持两种顶层结构：
-//   1. [{...}, {...}]              数组
-//   2. {"loans": [{...}, {...}]}   含 loans 字段的对象
+//  1. [{...}, {...}]              数组
+//  2. {"loans": [{...}, {...}]}   含 loans 字段的对象
 func ReadInputsFromJSON(path string) ([]LoanInput, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {

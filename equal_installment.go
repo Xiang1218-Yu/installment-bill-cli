@@ -44,16 +44,16 @@ func (EqualInstallmentCalculator) Calculate(cfg LoanConfig) (*Schedule, error) {
 			remaining = 0
 		}
 		// 使用四舍五入后的还款额累计，保证与 TotalPayment 一致
-		paid := round2(monthlyPayment)
+		paid := roundDownCents(monthlyPayment)
 		cumulative += paid
 
 		periods = append(periods, PeriodPayment{
 			Period:         i,
 			Payment:        paid,
-			Principal:      round2(principal),
-			Interest:       round2(interest),
-			Remaining:      round2(remaining),
-			CumulativePaid: round2(cumulative),
+			Principal:      roundDownCents(principal),
+			Interest:       roundDownCents(interest),
+			Remaining:      roundDownCents(remaining),
+			CumulativePaid: roundDownCents(cumulative),
 		})
 	}
 
@@ -78,7 +78,7 @@ func summarize(periods []PeriodPayment, principal float64) (totalPayment, totalI
 		totalPayment += p.Payment
 		totalInterest += p.Interest
 	}
-	totalPayment = round2(totalPayment)
-	totalInterest = round2(totalInterest)
+	totalPayment = roundDownCents(totalPayment)
+	totalInterest = roundDownCents(totalInterest)
 	return
 }

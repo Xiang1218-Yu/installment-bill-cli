@@ -58,13 +58,13 @@ func ComputePrepayment(s *Schedule, opt PrepayOptions) (*PrepaymentResult, error
 
 	return &PrepaymentResult{
 		AfterPeriod:           opt.AfterPeriod,
-		RemainingBalance:      round2(remaining),
-		Penalty:               round2(penalty),
-		TotalEarlyPayoff:      round2(totalEarlyPayoff),
-		OriginalTotalInterest: round2(s.TotalInterest),
-		NewTotalInterest:      round2(newTotalInterest),
-		SavedInterest:         round2(saved),
-		OriginalTotalPayment:  round2(s.TotalPayment),
-		NewTotalPayment:       round2(newTotalPayment),
+		RemainingBalance:      roundDownCents(remaining),
+		Penalty:               roundDownCents(penalty),
+		TotalEarlyPayoff:      roundDownCents(totalEarlyPayoff),
+		OriginalTotalInterest: roundDownCents(s.TotalInterest),
+		NewTotalInterest:      roundDownCents(newTotalInterest),
+		SavedInterest:         roundDownCents(saved),
+		OriginalTotalPayment:  roundDownCents(s.TotalPayment),
+		NewTotalPayment:       roundDownCents(newTotalPayment),
 	}, nil
 }
