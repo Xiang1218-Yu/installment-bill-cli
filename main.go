@@ -71,8 +71,9 @@ func run(args []string) error {
 	printSummary(schedule, calc.Name(), apr)
 
 	if *prepayAfter >= 0 {
+		// *prepayAfter 是 1-based 的“第 N 期还款后结清”，与 ComputePrepayment.AfterPeriod 语义一致
 		pre, err := ComputePrepayment(schedule, PrepayOptions{
-			AfterPeriod: *prepayAfter - 1,
+			AfterPeriod: *prepayAfter,
 			PenaltyRate: *prepayPenaltyPct / 100.0,
 		})
 		if err != nil {
@@ -98,7 +99,7 @@ func run(args []string) error {
 			APR:      apr,
 		}
 		if *prepayAfter >= 0 {
-			pre, _ := ComputePrepayment(schedule, PrepayOptions{AfterPeriod: *prepayAfter - 1, PenaltyRate: *prepayPenaltyPct / 100.0})
+			pre, _ := ComputePrepayment(schedule, PrepayOptions{AfterPeriod: *prepayAfter, PenaltyRate: *prepayPenaltyPct / 100.0})
 			result.Prepayment = pre
 		}
 		if err := exportResults(*output, []LoanResult{result}); err != nil {

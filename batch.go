@@ -11,7 +11,7 @@ type LoanInput struct {
 	AnnualRate      float64 `json:"annual_rate"`       // 年化利率（百分比，如 12 = 12%）
 	Method          string  `json:"method"`            // equal_installment | equal_principal
 	PaymentsPerYear int     `json:"payments_per_year"` // 每年还款次数，默认 12
-	PrepayAfter     int     `json:"prepay_after"`      // -1 表示不计算提前还款
+	PrepayAfter     int     `json:"prepay_after"`      // 1-based：在第 N 期正常还款后结清；-1 表示不计算提前还款
 	PrepayPenalty   float64 `json:"prepay_penalty"`    // 提前还款违约金率（百分比）
 }
 
@@ -96,8 +96,10 @@ func BatchProcess(inputs []LoanInput, calcFactory func(method string) (Calculato
 		res.APR = ComputeAPR(CashFlowsFromSchedule(schedule), schedule.Config.PaymentPerYear)
 
 		if in.PrepayAfter >= 0 {
+			// in.PrepayAfter 是 1-based 的“第 N 期还款后结清”，
+			// 与 ComputePrepayment.AfterPeriod 语义一致，直接透传，不再做偏移
 			pre, err := ComputePrepayment(schedule, PrepayOptions{
-				AfterPeriod: in.PrepayAfter - 1,
+				AfterPeriod: in.PrepayAfter,
 				PenaltyRate: in.PrepayPenalty / 100.0,
 			})
 			if err != nil {

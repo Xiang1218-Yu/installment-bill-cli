@@ -107,7 +107,8 @@ func parseCSVRow(rec []string, idx map[string]int) (LoanInput, error) {
 		if err != nil {
 			return in, fmt.Errorf("invalid prepay_after %q: %w", v, err)
 		}
-		in.PrepayAfter = n - 1
+		// prepay_after 列是 1-based 的“第 N 期还款后结清”，与内部 LoanInput.PrepayAfter 语义一致
+		in.PrepayAfter = n
 	} else {
 		in.PrepayAfter = -1
 	}
