@@ -1,0 +1,8 @@
+# test log
+getenv GOTMPDIR
+getenv TMPDIR
+open /var/folders/xt/smfvg4l12sxg2p93jgz9qfh80000gn/T/TestQuarterlyBatchImportsPreservePaymentFrequency3439392402/001/quarterly.csv
+open /var/folders/xt/smfvg4l12sxg2p93jgz9qfh80000gn/T/TestQuarterlyBatchImportsPreservePaymentFrequency3439392402/001/quarterly.json
+open /var/folders/xt/smfvg4l12sxg2p93jgz9qfh80000gn/T/TestQuarterlyBatchImportsPreservePaymentFrequency3439392402/001/quarterly.csv
+open /var/folders/xt/smfvg4l12sxg2p93jgz9qfh80000gn/T/TestQuarterlyBatchImportsPreservePaymentFrequency3439392402/001/quarterly.json
+open /var/folders/xt/smfvg4l12sxg2p93jgz9qfh80000gn/T

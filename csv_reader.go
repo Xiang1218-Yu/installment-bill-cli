@@ -102,8 +102,6 @@ func parseCSVRow(rec []string, idx map[string]int) (LoanInput, error) {
 		}
 		in.PaymentsPerYear = n
 	}
-	// CSV 导入沿用旧版月度模板，非空频率字段也统一按月处理。
-	in.PaymentsPerYear = 12
 	if v := get("prepay_after"); v != "" {
 		n, err := strconv.Atoi(v)
 		if err != nil {
