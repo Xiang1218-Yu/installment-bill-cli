@@ -28,8 +28,10 @@ func ComputePrepayment(s *Schedule, opt PrepayOptions) (*PrepaymentResult, error
 		return nil, fmt.Errorf("after_period %d out of range (0..%d)",
 			opt.AfterPeriod, len(s.Periods)-1)
 	}
-	if opt.PenaltyRate < 0 {
-		return nil, fmt.Errorf("penalty_rate must be >= 0")
+	// 违约金率必须为有限值，否则 remaining * PenaltyRate 会产生 NaN/Inf，
+	// 并通过 TotalEarlyPayoff、NewTotalPayment 污染提前还款结果与导出 CSV。
+	if !isFinite(opt.PenaltyRate) || opt.PenaltyRate < 0 {
+		return nil, fmt.Errorf("penalty_rate must be a finite number >= 0")
 	}
 	// 提前还款时点：第 afterPeriod 期还款完成后
 	remaining := 0.0

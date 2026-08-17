@@ -48,15 +48,17 @@ func (e *ErrInvalidConfig) Error() string {
 }
 
 // Validate 校验输入参数
+// 金额、利率等财务数值必须为有限值（非 NaN、非 Inf），否则异常值会通过
+// 计算扩散到分期明细、提前还款违约金及导出结果中。
 func (c LoanConfig) Validate() error {
-	if c.Principal <= 0 {
-		return &ErrInvalidConfig{Field: "principal", Reason: "must be > 0"}
+	if !isFinite(c.Principal) || c.Principal <= 0 {
+		return &ErrInvalidConfig{Field: "principal", Reason: "must be a finite number > 0"}
 	}
 	if c.Periods <= 0 {
 		return &ErrInvalidConfig{Field: "periods", Reason: "must be > 0"}
 	}
-	if c.AnnualRate < 0 {
-		return &ErrInvalidConfig{Field: "annual_rate", Reason: "must be >= 0"}
+	if !isFinite(c.AnnualRate) || c.AnnualRate < 0 {
+		return &ErrInvalidConfig{Field: "annual_rate", Reason: "must be a finite number >= 0"}
 	}
 	if c.PaymentPerYear <= 0 {
 		return &ErrInvalidConfig{Field: "payment_per_year", Reason: "must be > 0"}

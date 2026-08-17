@@ -32,6 +32,32 @@ func (in LoanInput) Normalize() LoanInput {
 	return in
 }
 
+// Validate 校验单笔贷款输入中的财务数值。
+// 金额、利率、违约金率必须为有限值（非 NaN、非 Inf）且在合理区间内，
+// 否则在进入计算前整笔贷款即被判定为错误，避免异常值通过分期明细、
+// 提前还款违约金或导出结果扩散。
+func (in LoanInput) Validate() error {
+	if !isFinite(in.Principal) || in.Principal <= 0 {
+		return &ErrInvalidConfig{Field: "principal", Reason: "must be a finite number > 0"}
+	}
+	if in.Periods <= 0 {
+		return &ErrInvalidConfig{Field: "periods", Reason: "must be > 0"}
+	}
+	if !isFinite(in.AnnualRate) || in.AnnualRate < 0 {
+		return &ErrInvalidConfig{Field: "annual_rate", Reason: "must be a finite number >= 0"}
+	}
+	if in.PaymentsPerYear <= 0 {
+		return &ErrInvalidConfig{Field: "payments_per_year", Reason: "must be > 0"}
+	}
+	// PrepayAfter/PrepayPenalty 仅在请求提前还款（PrepayAfter >= 0）时校验
+	if in.PrepayAfter >= 0 {
+		if !isFinite(in.PrepayPenalty) || in.PrepayPenalty < 0 {
+			return &ErrInvalidConfig{Field: "prepay_penalty", Reason: "must be a finite number >= 0"}
+		}
+	}
+	return nil
+}
+
 // ToConfig 转为内部 LoanConfig（利率转为小数）
 func (in LoanInput) ToConfig() LoanConfig {
 	return LoanConfig{
@@ -59,6 +85,14 @@ func BatchProcess(inputs []LoanInput, calcFactory func(method string) (Calculato
 	for _, raw := range inputs {
 		in := raw.Normalize()
 		res := LoanResult{ID: in.ID, Input: in}
+
+		// 在任何计算之前校验输入：非有限金额/利率/违约金率会污染分期明细、
+		// APR 与提前还款结果，整笔贷款直接判错，不保留部分计算数据。
+		if err := in.Validate(); err != nil {
+			res.Error = err.Error()
+			results = append(results, res)
+			continue
+		}
 
 		calc, err := calcFactory(in.Method)
 		if err != nil {

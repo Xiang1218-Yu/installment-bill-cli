@@ -101,7 +101,7 @@ func WriteResultsToCSV(path string, results []LoanResult) error {
 			formatMoney(r.Schedule.TotalInterest),
 			"",
 			formatMoney(r.Schedule.TotalPayment),
-			fmt.Sprintf("APR=%.4f%%", r.APR.APR*100),
+			"APR=" + formatFinite(r.APR.APR*100, "%.4f%%"),
 		}
 		if err := cw.Write(summary); err != nil {
 			return fmt.Errorf("write summary %s: %w", r.ID, err)
@@ -118,7 +118,7 @@ func WriteResultsToCSV(path string, results []LoanResult) error {
 				formatMoney(r.Prepayment.SavedInterest),
 				"",
 				formatMoney(r.Prepayment.NewTotalPayment),
-				fmt.Sprintf("第%d期后结清,违约金=%.2f", r.Prepayment.AfterPeriod, r.Prepayment.Penalty),
+				fmt.Sprintf("第%d期后结清,违约金=%s", r.Prepayment.AfterPeriod, formatFinite(r.Prepayment.Penalty, "%.2f")),
 			}
 			if err := cw.Write(pre); err != nil {
 				return fmt.Errorf("write prepayment %s: %w", r.ID, err)
@@ -128,7 +128,22 @@ func WriteResultsToCSV(path string, results []LoanResult) error {
 	return nil
 }
 
-// formatMoney 金额格式化：保留两位小数
+// formatMoney 金额格式化：保留两位小数。
+// 非有限值（NaN、+Inf、-Inf）写为空串而非 "NaN"/"Inf"，
+// 作为导出层的最后防线，避免异常金额泄漏进 CSV 文件。
 func formatMoney(v float64) string {
+	if !isFinite(v) {
+		return ""
+	}
 	return strconv.FormatFloat(v, 'f', 2, 64)
+}
+
+// formatFinite 按指定格式化串格式化一个可能非有限的浮点数。
+// 非有限值写为 "N/A"，避免 "NaN"/"Inf" 出现在备注列等内嵌文本中。
+// 用于备注列里通过 fmt.Sprintf 直接拼出的数值（如 APR、违约金）。
+func formatFinite(v float64, format string) string {
+	if !isFinite(v) {
+		return "N/A"
+	}
+	return fmt.Sprintf(format, v)
 }
