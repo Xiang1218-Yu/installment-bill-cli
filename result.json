@@ -1,0 +1,535 @@
+[
+  {
+    "id": "C001",
+    "input": {
+      "id": "C001",
+      "principal": 15000,
+      "periods": 12,
+      "annual_rate": 9.6,
+      "method": "equal_installment",
+      "payments_per_year": 12,
+      "prepay_after": 3,
+      "prepay_penalty": 0.5
+    },
+    "schedule": {
+      "Config": {
+        "Principal": 15000,
+        "Periods": 12,
+        "AnnualRate": 0.096,
+        "PaymentPerYear": 12
+      },
+      "Method": "equal_installment",
+      "Periods": [
+        {
+          "Period": 1,
+          "Payment": 1315.95,
+          "Principal": 1195.95,
+          "Interest": 120,
+          "Remaining": 13804.05,
+          "CumulativePaid": 1315.95
+        },
+        {
+          "Period": 2,
+          "Payment": 1315.95,
+          "Principal": 1205.52,
+          "Interest": 110.43,
+          "Remaining": 12598.53,
+          "CumulativePaid": 2631.9
+        },
+        {
+          "Period": 3,
+          "Payment": 1315.95,
+          "Principal": 1215.16,
+          "Interest": 100.79,
+          "Remaining": 11383.37,
+          "CumulativePaid": 3947.85
+        },
+        {
+          "Period": 4,
+          "Payment": 1315.95,
+          "Principal": 1224.88,
+          "Interest": 91.07,
+          "Remaining": 10158.49,
+          "CumulativePaid": 5263.8
+        },
+        {
+          "Period": 5,
+          "Payment": 1315.95,
+          "Principal": 1234.68,
+          "Interest": 81.27,
+          "Remaining": 8923.81,
+          "CumulativePaid": 6579.75
+        },
+        {
+          "Period": 6,
+          "Payment": 1315.95,
+          "Principal": 1244.56,
+          "Interest": 71.39,
+          "Remaining": 7679.25,
+          "CumulativePaid": 7895.7
+        },
+        {
+          "Period": 7,
+          "Payment": 1315.95,
+          "Principal": 1254.52,
+          "Interest": 61.43,
+          "Remaining": 6424.73,
+          "CumulativePaid": 9211.65
+        },
+        {
+          "Period": 8,
+          "Payment": 1315.95,
+          "Principal": 1264.55,
+          "Interest": 51.4,
+          "Remaining": 5160.18,
+          "CumulativePaid": 10527.6
+        },
+        {
+          "Period": 9,
+          "Payment": 1315.95,
+          "Principal": 1274.67,
+          "Interest": 41.28,
+          "Remaining": 3885.51,
+          "CumulativePaid": 11843.55
+        },
+        {
+          "Period": 10,
+          "Payment": 1315.95,
+          "Principal": 1284.87,
+          "Interest": 31.08,
+          "Remaining": 2600.65,
+          "CumulativePaid": 13159.5
+        },
+        {
+          "Period": 11,
+          "Payment": 1315.95,
+          "Principal": 1295.14,
+          "Interest": 20.81,
+          "Remaining": 1305.51,
+          "CumulativePaid": 14475.45
+        },
+        {
+          "Period": 12,
+          "Payment": 1315.95,
+          "Principal": 1305.51,
+          "Interest": 10.44,
+          "Remaining": 0,
+          "CumulativePaid": 15791.4
+        }
+      ],
+      "TotalPayment": 15791.4,
+      "TotalInterest": 791.39
+    },
+    "apr": {
+      "IRRMonthly": 0.00800007238743996,
+      "APR": 0.10033964193915401
+    },
+    "prepayment": {
+      "AfterPeriod": 3,
+      "RemainingBalance": 11383.37,
+      "Penalty": 56.92,
+      "TotalEarlyPayoff": 11440.29,
+      "OriginalTotalInterest": 791.39,
+      "NewTotalInterest": 331.22,
+      "SavedInterest": 460.17,
+      "OriginalTotalPayment": 15791.4,
+      "NewTotalPayment": 15388.14
+    }
+  },
+  {
+    "id": "C002",
+    "input": {
+      "id": "C002",
+      "principal": 30000,
+      "periods": 36,
+      "annual_rate": 7.2,
+      "method": "equal_principal",
+      "payments_per_year": 12,
+      "prepay_after": -1,
+      "prepay_penalty": 0
+    },
+    "schedule": {
+      "Config": {
+        "Principal": 30000,
+        "Periods": 36,
+        "AnnualRate": 0.07200000000000001,
+        "PaymentPerYear": 12
+      },
+      "Method": "equal_principal",
+      "Periods": [
+        {
+          "Period": 1,
+          "Payment": 1013.33,
+          "Principal": 833.33,
+          "Interest": 180,
+          "Remaining": 29166.67,
+          "CumulativePaid": 1013.33
+        },
+        {
+          "Period": 2,
+          "Payment": 1008.33,
+          "Principal": 833.33,
+          "Interest": 175,
+          "Remaining": 28333.33,
+          "CumulativePaid": 2021.66
+        },
+        {
+          "Period": 3,
+          "Payment": 1003.33,
+          "Principal": 833.33,
+          "Interest": 170,
+          "Remaining": 27500,
+          "CumulativePaid": 3024.99
+        },
+        {
+          "Period": 4,
+          "Payment": 998.33,
+          "Principal": 833.33,
+          "Interest": 165,
+          "Remaining": 26666.67,
+          "CumulativePaid": 4023.32
+        },
+        {
+          "Period": 5,
+          "Payment": 993.33,
+          "Principal": 833.33,
+          "Interest": 160,
+          "Remaining": 25833.33,
+          "CumulativePaid": 5016.65
+        },
+        {
+          "Period": 6,
+          "Payment": 988.33,
+          "Principal": 833.33,
+          "Interest": 155,
+          "Remaining": 25000,
+          "CumulativePaid": 6004.98
+        },
+        {
+          "Period": 7,
+          "Payment": 983.33,
+          "Principal": 833.33,
+          "Interest": 150,
+          "Remaining": 24166.67,
+          "CumulativePaid": 6988.31
+        },
+        {
+          "Period": 8,
+          "Payment": 978.33,
+          "Principal": 833.33,
+          "Interest": 145,
+          "Remaining": 23333.33,
+          "CumulativePaid": 7966.64
+        },
+        {
+          "Period": 9,
+          "Payment": 973.33,
+          "Principal": 833.33,
+          "Interest": 140,
+          "Remaining": 22500,
+          "CumulativePaid": 8939.97
+        },
+        {
+          "Period": 10,
+          "Payment": 968.33,
+          "Principal": 833.33,
+          "Interest": 135,
+          "Remaining": 21666.67,
+          "CumulativePaid": 9908.3
+        },
+        {
+          "Period": 11,
+          "Payment": 963.33,
+          "Principal": 833.33,
+          "Interest": 130,
+          "Remaining": 20833.33,
+          "CumulativePaid": 10871.63
+        },
+        {
+          "Period": 12,
+          "Payment": 958.33,
+          "Principal": 833.33,
+          "Interest": 125,
+          "Remaining": 20000,
+          "CumulativePaid": 11829.96
+        },
+        {
+          "Period": 13,
+          "Payment": 953.33,
+          "Principal": 833.33,
+          "Interest": 120,
+          "Remaining": 19166.67,
+          "CumulativePaid": 12783.29
+        },
+        {
+          "Period": 14,
+          "Payment": 948.33,
+          "Principal": 833.33,
+          "Interest": 115,
+          "Remaining": 18333.33,
+          "CumulativePaid": 13731.62
+        },
+        {
+          "Period": 15,
+          "Payment": 943.33,
+          "Principal": 833.33,
+          "Interest": 110,
+          "Remaining": 17500,
+          "CumulativePaid": 14674.95
+        },
+        {
+          "Period": 16,
+          "Payment": 938.33,
+          "Principal": 833.33,
+          "Interest": 105,
+          "Remaining": 16666.67,
+          "CumulativePaid": 15613.28
+        },
+        {
+          "Period": 17,
+          "Payment": 933.33,
+          "Principal": 833.33,
+          "Interest": 100,
+          "Remaining": 15833.33,
+          "CumulativePaid": 16546.61
+        },
+        {
+          "Period": 18,
+          "Payment": 928.33,
+          "Principal": 833.33,
+          "Interest": 95,
+          "Remaining": 15000,
+          "CumulativePaid": 17474.94
+        },
+        {
+          "Period": 19,
+          "Payment": 923.33,
+          "Principal": 833.33,
+          "Interest": 90,
+          "Remaining": 14166.67,
+          "CumulativePaid": 18398.27
+        },
+        {
+          "Period": 20,
+          "Payment": 918.33,
+          "Principal": 833.33,
+          "Interest": 85,
+          "Remaining": 13333.33,
+          "CumulativePaid": 19316.6
+        },
+        {
+          "Period": 21,
+          "Payment": 913.33,
+          "Principal": 833.33,
+          "Interest": 80,
+          "Remaining": 12500,
+          "CumulativePaid": 20229.93
+        },
+        {
+          "Period": 22,
+          "Payment": 908.33,
+          "Principal": 833.33,
+          "Interest": 75,
+          "Remaining": 11666.67,
+          "CumulativePaid": 21138.26
+        },
+        {
+          "Period": 23,
+          "Payment": 903.33,
+          "Principal": 833.33,
+          "Interest": 70,
+          "Remaining": 10833.33,
+          "CumulativePaid": 22041.59
+        },
+        {
+          "Period": 24,
+          "Payment": 898.33,
+          "Principal": 833.33,
+          "Interest": 65,
+          "Remaining": 10000,
+          "CumulativePaid": 22939.92
+        },
+        {
+          "Period": 25,
+          "Payment": 893.33,
+          "Principal": 833.33,
+          "Interest": 60,
+          "Remaining": 9166.67,
+          "CumulativePaid": 23833.25
+        },
+        {
+          "Period": 26,
+          "Payment": 888.33,
+          "Principal": 833.33,
+          "Interest": 55,
+          "Remaining": 8333.33,
+          "CumulativePaid": 24721.58
+        },
+        {
+          "Period": 27,
+          "Payment": 883.33,
+          "Principal": 833.33,
+          "Interest": 50,
+          "Remaining": 7500,
+          "CumulativePaid": 25604.91
+        },
+        {
+          "Period": 28,
+          "Payment": 878.33,
+          "Principal": 833.33,
+          "Interest": 45,
+          "Remaining": 6666.67,
+          "CumulativePaid": 26483.24
+        },
+        {
+          "Period": 29,
+          "Payment": 873.33,
+          "Principal": 833.33,
+          "Interest": 40,
+          "Remaining": 5833.33,
+          "CumulativePaid": 27356.57
+        },
+        {
+          "Period": 30,
+          "Payment": 868.33,
+          "Principal": 833.33,
+          "Interest": 35,
+          "Remaining": 5000,
+          "CumulativePaid": 28224.9
+        },
+        {
+          "Period": 31,
+          "Payment": 863.33,
+          "Principal": 833.33,
+          "Interest": 30,
+          "Remaining": 4166.67,
+          "CumulativePaid": 29088.23
+        },
+        {
+          "Period": 32,
+          "Payment": 858.33,
+          "Principal": 833.33,
+          "Interest": 25,
+          "Remaining": 3333.33,
+          "CumulativePaid": 29946.56
+        },
+        {
+          "Period": 33,
+          "Payment": 853.33,
+          "Principal": 833.33,
+          "Interest": 20,
+          "Remaining": 2500,
+          "CumulativePaid": 30799.89
+        },
+        {
+          "Period": 34,
+          "Payment": 848.33,
+          "Principal": 833.33,
+          "Interest": 15,
+          "Remaining": 1666.67,
+          "CumulativePaid": 31648.22
+        },
+        {
+          "Period": 35,
+          "Payment": 843.33,
+          "Principal": 833.33,
+          "Interest": 10,
+          "Remaining": 833.33,
+          "CumulativePaid": 32491.55
+        },
+        {
+          "Period": 36,
+          "Payment": 838.33,
+          "Principal": 833.33,
+          "Interest": 5,
+          "Remaining": 0,
+          "CumulativePaid": 33329.88
+        }
+      ],
+      "TotalPayment": 33329.88,
+      "TotalInterest": 3330
+    },
+    "apr": {
+      "IRRMonthly": 0.005999791117137592,
+      "APR": 0.07442149064193315
+    }
+  },
+  {
+    "id": "C003",
+    "input": {
+      "id": "C003",
+      "principal": 8000,
+      "periods": 6,
+      "annual_rate": 0,
+      "method": "equal_installment",
+      "payments_per_year": 12,
+      "prepay_after": -1,
+      "prepay_penalty": 0
+    },
+    "schedule": {
+      "Config": {
+        "Principal": 8000,
+        "Periods": 6,
+        "AnnualRate": 0,
+        "PaymentPerYear": 12
+      },
+      "Method": "equal_installment",
+      "Periods": [
+        {
+          "Period": 1,
+          "Payment": 1333.33,
+          "Principal": 1333.33,
+          "Interest": 0,
+          "Remaining": 6666.67,
+          "CumulativePaid": 1333.33
+        },
+        {
+          "Period": 2,
+          "Payment": 1333.33,
+          "Principal": 1333.33,
+          "Interest": 0,
+          "Remaining": 5333.33,
+          "CumulativePaid": 2666.66
+        },
+        {
+          "Period": 3,
+          "Payment": 1333.33,
+          "Principal": 1333.33,
+          "Interest": 0,
+          "Remaining": 4000,
+          "CumulativePaid": 3999.99
+        },
+        {
+          "Period": 4,
+          "Payment": 1333.33,
+          "Principal": 1333.33,
+          "Interest": 0,
+          "Remaining": 2666.67,
+          "CumulativePaid": 5333.32
+        },
+        {
+          "Period": 5,
+          "Payment": 1333.33,
+          "Principal": 1333.33,
+          "Interest": 0,
+          "Remaining": 1333.33,
+          "CumulativePaid": 6666.65
+        },
+        {
+          "Period": 6,
+          "Payment": 1333.33,
+          "Principal": 1333.33,
+          "Interest": 0,
+          "Remaining": 0,
+          "CumulativePaid": 7999.98
+        }
+      ],
+      "TotalPayment": 7999.98,
+      "TotalInterest": 0
+    },
+    "apr": {
+      "IRRMonthly": -7.142913091781104e-7,
+      "APR": -0.000008571462036477406
+    }
+  }
+]

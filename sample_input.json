@@ -1,0 +1,27 @@
+[
+  {
+    "id": "L001",
+    "principal": 10000,
+    "periods": 12,
+    "annual_rate": 12,
+    "method": "equal_installment",
+    "payments_per_year": 12,
+    "prepay_after": 6,
+    "prepay_penalty": 1
+  },
+  {
+    "id": "L002",
+    "principal": 20000,
+    "periods": 24,
+    "annual_rate": 8,
+    "method": "equal_principal",
+    "payments_per_year": 12
+  },
+  {
+    "id": "L003",
+    "principal": 50000,
+    "periods": 36,
+    "annual_rate": 10.8,
+    "method": "equal_installment"
+  }
+]

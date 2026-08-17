@@ -1,0 +1,4 @@
+id,principal,periods,annual_rate,method,payments_per_year,prepay_after,prepay_penalty
+C001,15000,12,9.6,equal_installment,12,3,0.5
+C002,30000,36,7.2,equal_principal,12,,
+C003,8000,6,0,equal_installment,12,,
