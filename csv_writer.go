@@ -130,8 +130,5 @@ func WriteResultsToCSV(path string, results []LoanResult) error {
 
 // formatMoney 金额格式化：保留两位小数
 func formatMoney(v float64) string {
-	if !isFiniteNumber(v) {
-		return "invalid"
-	}
 	return strconv.FormatFloat(v, 'f', 2, 64)
 }

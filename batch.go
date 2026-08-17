@@ -32,20 +32,6 @@ func (in LoanInput) Normalize() LoanInput {
 	return in
 }
 
-// Validate checks that values accepted by the batch API are usable monetary inputs.
-func (in LoanInput) Validate() error {
-	if !isFiniteNumber(in.Principal) {
-		return &ErrInvalidConfig{Field: "principal", Reason: "must be finite"}
-	}
-	if !isFiniteNumber(in.AnnualRate) {
-		return &ErrInvalidConfig{Field: "annual_rate", Reason: "must be finite"}
-	}
-	if !isFiniteNumber(in.PrepayPenalty) || in.PrepayPenalty < 0 {
-		return &ErrInvalidConfig{Field: "prepay_penalty", Reason: "must be finite and >= 0"}
-	}
-	return nil
-}
-
 // ToConfig 转为内部 LoanConfig（利率转为小数）
 func (in LoanInput) ToConfig() LoanConfig {
 	return LoanConfig{
@@ -73,11 +59,6 @@ func BatchProcess(inputs []LoanInput, calcFactory func(method string) (Calculato
 	for _, raw := range inputs {
 		in := raw.Normalize()
 		res := LoanResult{ID: in.ID, Input: in}
-		if err := in.Validate(); err != nil {
-			res.Error = err.Error()
-			results = append(results, res)
-			continue
-		}
 
 		calc, err := calcFactory(in.Method)
 		if err != nil {

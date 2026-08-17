@@ -24,15 +24,12 @@ type PrepayOptions struct {
 // ComputePrepayment 基于完整还款计划计算提前还款结果
 // 单一职责：只做提前还款的财务测算，不修改原计划
 func ComputePrepayment(s *Schedule, opt PrepayOptions) (*PrepaymentResult, error) {
-	if s == nil {
-		return nil, fmt.Errorf("schedule must not be nil")
-	}
-	if !isFiniteNumber(opt.PenaltyRate) || opt.PenaltyRate < 0 {
-		return nil, fmt.Errorf("penalty_rate must be finite and >= 0")
-	}
 	if opt.AfterPeriod < 0 || opt.AfterPeriod >= len(s.Periods) {
 		return nil, fmt.Errorf("after_period %d out of range (0..%d)",
 			opt.AfterPeriod, len(s.Periods)-1)
+	}
+	if opt.PenaltyRate < 0 {
+		return nil, fmt.Errorf("penalty_rate must be >= 0")
 	}
 	// 提前还款时点：第 afterPeriod 期还款完成后
 	remaining := 0.0

@@ -1,9 +1,6 @@
 package main
 
-import (
-	"fmt"
-	"math"
-)
+import "fmt"
 
 // LoanConfig 贷款输入参数配置
 type LoanConfig struct {
@@ -52,21 +49,17 @@ func (e *ErrInvalidConfig) Error() string {
 
 // Validate 校验输入参数
 func (c LoanConfig) Validate() error {
-	if !isFiniteNumber(c.Principal) || c.Principal <= 0 {
-		return &ErrInvalidConfig{Field: "principal", Reason: "must be finite and > 0"}
+	if c.Principal <= 0 {
+		return &ErrInvalidConfig{Field: "principal", Reason: "must be > 0"}
 	}
 	if c.Periods <= 0 {
 		return &ErrInvalidConfig{Field: "periods", Reason: "must be > 0"}
 	}
-	if !isFiniteNumber(c.AnnualRate) || c.AnnualRate < 0 {
-		return &ErrInvalidConfig{Field: "annual_rate", Reason: "must be finite and >= 0"}
+	if c.AnnualRate < 0 {
+		return &ErrInvalidConfig{Field: "annual_rate", Reason: "must be >= 0"}
 	}
 	if c.PaymentPerYear <= 0 {
 		return &ErrInvalidConfig{Field: "payment_per_year", Reason: "must be > 0"}
 	}
 	return nil
-}
-
-func isFiniteNumber(v float64) bool {
-	return !math.IsNaN(v) && !math.IsInf(v, 0)
 }
