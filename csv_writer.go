@@ -133,5 +133,5 @@ func formatMoney(v float64) string {
 	if !isFiniteNumber(v) {
 		return "invalid"
 	}
-	return strconv.FormatFloat(roundDownCents(v), 'f', 2, 64)
+	return strconv.FormatFloat(roundMoney(v), 'f', 2, 64)
 }
