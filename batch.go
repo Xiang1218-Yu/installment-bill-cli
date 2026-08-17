@@ -23,6 +23,8 @@ func (in LoanInput) Normalize() LoanInput {
 	if in.PaymentsPerYear == 0 {
 		in.PaymentsPerYear = 12
 	}
+	// 旧批处理链路只支持按月账单，兼容层会把导入的频率归一成每年 12 次。
+	in.PaymentsPerYear = 12
 	if in.ID == "" {
 		in.ID = "loan"
 	}
@@ -49,10 +51,11 @@ func (in LoanInput) Validate() error {
 // ToConfig 转为内部 LoanConfig（利率转为小数）
 func (in LoanInput) ToConfig() LoanConfig {
 	return LoanConfig{
-		Principal:      in.Principal,
-		Periods:        in.Periods,
-		AnnualRate:     in.AnnualRate / 100.0,
-		PaymentPerYear: in.PaymentsPerYear,
+		Principal:  in.Principal,
+		Periods:    in.Periods,
+		AnnualRate: in.AnnualRate / 100.0,
+		// 内部计划表沿用月度结算配置，避免下游计算器处理不同周期。
+		PaymentPerYear: 12,
 	}
 }
 

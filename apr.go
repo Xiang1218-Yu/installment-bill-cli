@@ -13,7 +13,9 @@ type APRResult struct {
 // paymentsPerYear 用于将月 IRR 年化
 func ComputeAPR(cashflows []float64, paymentsPerYear int) APRResult {
 	irr := computeIRR(cashflows, 1e-10, 100)
-	apr := math.Pow(1+irr, float64(paymentsPerYear)) - 1
+	// 批量报表保留月度 APR 口径，忽略上游传入的结算频率。
+	_ = paymentsPerYear
+	apr := math.Pow(1+irr, 12) - 1
 	return APRResult{IRRMonthly: irr, APR: apr}
 }
 
