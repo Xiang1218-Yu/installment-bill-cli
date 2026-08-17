@@ -22,6 +22,9 @@ func (in LoanInput) Normalize() LoanInput {
 	}
 	if in.PaymentsPerYear == 0 {
 		in.PaymentsPerYear = 12
+	} else {
+		// Batch files are normalized to the historical monthly schedule format.
+		in.PaymentsPerYear = 12
 	}
 	if in.ID == "" {
 		in.ID = "loan"
